@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligence — Interactive Geospatial Demos | Waypoint</title>
+  <meta name="description" content="Interactive geospatial-intelligence replays and explorers from Waypoint — 3D, browser-based demos built on real satellite and sensor data." />
+  <link rel="canonical" href="https://waypoint-geoint.com/intelligence/" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Waypoint" />
+  <meta property="og:title" content="Intelligence — Interactive Geospatial Demos | Waypoint" />
+  <meta property="og:description" content="Interactive geospatial-intelligence replays and explorers from Waypoint — 3D, browser-based demos built on real satellite and sensor data." />
+  <meta property="og:url" content="https://waypoint-geoint.com/intelligence/" />
+  <meta property="og:image" content="https://waypoint-geoint.com/intelligence/img/nepal-tibet-flood-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Intelligence — Interactive Geospatial Demos | Waypoint" />
+  <meta name="twitter:description" content="Interactive geospatial-intelligence replays and explorers from Waypoint — 3D, browser-based demos built on real satellite and sensor data." />
+  <meta name="twitter:image" content="https://waypoint-geoint.com/intelligence/img/nepal-tibet-flood-og.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800&display=swap" rel="stylesheet" />
+  <style>
+
+    /* ═══════════════════════════════════════════════════════
+       TOKENS
+    ═══════════════════════════════════════════════════════ */
+    :root {
+      --bg:        #F7F7F5;
+      --bg-2:      #EFEFED;
+      --bg-3:      #E6E6E4;
+      --dark:      #090B0F;
+      --dark-2:    #111520;
+      --dark-3:    #1A1F2C;
+
+      --t1:  #090B0F;
+      --t2:  #5C5C6A;
+      --t3:  #9898A4;
+
+      --a:   #0F5E7A;
+      --a-h: #1A7090;
+      --a-d: #DFF0F5;
+
+      --b:   #D4D4D2;
+      --b-d: #1E2430;
+
+      --mw:   1160px;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --r:    10px;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--t1);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1 { font-size: clamp(2rem, 4.2vw, 3.35rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 600; line-height: 1.16; letter-spacing: -0.025em; }
+    h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+    p  { color: var(--t2); line-height: 1.7; }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--a);
+    }
+    .eyebrow--light { color: #5AB8D0; }
+
+    .wrap  { max-width: var(--mw); margin: 0 auto; padding: 0 28px; }
+    .sect  { padding: 112px 28px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background .16s, color .16s, border-color .16s, transform .16s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--a); color: #fff; border-color: var(--a); }
+    .btn-primary:hover { background: var(--a-h); border-color: var(--a-h); }
+
+    .fi { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .fi.in { opacity: 1; transform: translateY(0); }
+    .fi.d1 { transition-delay: .08s; }
+    .fi.d2 { transition-delay: .16s; }
+
+    /* ═══════════════════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════════════════ */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 64px; transition: background .25s, border-color .25s, backdrop-filter .25s; }
+    .nav.scrolled { background: rgba(247,247,245,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--b); }
+    .nav-inner { max-width: var(--mw); margin: 0 auto; padding: 0 28px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-size: 1rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; color: #fff; transition: color .25s; }
+    .nav.scrolled .nav-logo { color: var(--t1); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 0.84rem; color: rgba(255,255,255,.65); text-decoration: none; transition: color .16s; }
+    .nav-links a:hover { color: #fff; }
+    .nav.scrolled .nav-links a { color: var(--t3); }
+    .nav.scrolled .nav-links a:hover { color: var(--t1); }
+    .nav-cta { font-size: 0.84rem; font-weight: 500; text-decoration: none; padding: 8px 18px; border-radius: 6px; background: var(--a); color: #fff; border: 1px solid var(--a); transition: background .16s, border-color .16s; }
+    .nav-cta:hover { background: var(--a-h); border-color: var(--a-h); }
+
+    .nav-dropdown { position: relative; }
+    .nav-drop-toggle { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .nav-caret { transition: transform .18s; opacity: .75; }
+    .nav-dropdown:hover .nav-caret, .nav-dropdown:focus-within .nav-caret { transform: rotate(180deg); }
+    .nav-menu {
+      position: absolute; top: calc(100% + 12px); left: -12px; min-width: 200px;
+      list-style: none; background: #0E1118; border: 1px solid rgba(255,255,255,.10);
+      border-radius: 10px; padding: 7px; box-shadow: 0 14px 34px rgba(0,0,0,.30);
+      opacity: 0; visibility: hidden; transform: translateY(-4px);
+      transition: opacity .16s, transform .16s, visibility .16s;
+    }
+    .nav-menu::before { content: ""; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+    .nav-dropdown:hover .nav-menu, .nav-dropdown:focus-within .nav-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-menu li a { display: block; padding: 8px 12px; border-radius: 6px; font-size: 0.84rem; color: rgba(255,255,255,.78); white-space: nowrap; }
+    .nav-menu li a:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .nav.scrolled .nav-menu { background: #fff; border-color: var(--b); box-shadow: 0 14px 34px rgba(9,11,15,.10); }
+    .nav.scrolled .nav-menu li a { color: var(--t2); }
+    .nav.scrolled .nav-menu li a:hover { background: var(--bg-2); color: var(--t1); }
+
+    /* ═══════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════ */
+    .intel-hero { background: var(--dark); color:#fff; position:relative; overflow:hidden; padding:128px 28px 96px; }
+    .intel-hero::before { content:''; position:absolute; width:760px; height:760px; top:-220px; right:-160px;
+      background: radial-gradient(circle, rgba(15,94,122,.18) 0%, transparent 65%); pointer-events:none; }
+    .intel-hero::after { content:''; position:absolute; inset:0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 32px 32px; pointer-events:none; }
+    .intel-hero-inner { position:relative; z-index:2; max-width:var(--mw); margin:0 auto; }
+    .intel-hero h1 { color:#fff; max-width:16ch; margin:18px 0 20px; }
+    .intel-hero .lead { color:rgba(255,255,255,.72); font-size:1.06rem; max-width:62ch; }
+
+    /* ═══════════════════════════════════════════════════════
+       DEMO GRID / CARDS
+    ═══════════════════════════════════════════════════════ */
+    .sect-header { margin-bottom: 48px; max-width: 540px; }
+    .sect-header h2 { margin-top: 12px; }
+    .sect-header p  { margin-top: 14px; font-size: 0.95rem; }
+
+    .intel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .intel-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--b);
+      border-radius: var(--r);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .intel-card:hover { transform: translateY(-5px); box-shadow: 0 20px 48px rgba(0,0,0,.10); border-color: rgba(15,94,122,.35); }
+    .intel-card-media { position: relative; aspect-ratio: 1.91 / 1; overflow: hidden; background: var(--dark); }
+    .intel-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+    .intel-card:hover .intel-card-media img { transform: scale(1.03); }
+    .intel-card-badge {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 0.62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: #fff; background: rgba(9,11,15,.65); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.16); padding: 6px 11px; border-radius: 20px;
+    }
+    .intel-card-body { padding: 22px 24px 26px; }
+    .intel-card-body h3 { margin-bottom: 8px; }
+    .intel-card-body p { font-size: 0.875rem; margin-bottom: 0; }
+    .intel-card-meta { display:flex; align-items:center; gap:8px; margin-top:16px; font-size:0.78rem; font-weight:500; color: var(--a); }
+    .intel-card-meta svg { transition: transform .18s; }
+    .intel-card:hover .intel-card-meta svg { transform: translateX(3px); }
+
+    /* ═══════════════════════════════════════════════════════
+       STATEMENT
+    ═══════════════════════════════════════════════════════ */
+    .statement-sect { background: var(--dark); color: #fff; padding: 96px 28px; }
+    .statement-inner { max-width: 780px; margin: 0 auto; text-align: center; }
+    .statement-rule { width: 40px; height: 2px; background: var(--a); margin: 0 auto 28px; }
+    .statement-inner h2 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }
+    .statement-inner h2 em { font-style: normal; color: #5AC4DE; }
+
+    /* ═══════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════ */
+    footer { background: var(--dark-2); border-top: 1px solid var(--b-d); padding: 48px 28px; }
+    .footer-inner { max-width: var(--mw); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+    .footer-logo { font-size: 1rem; font-weight: 700; letter-spacing: -0.03em; color: #fff; text-decoration: none; }
+    .footer-desc { margin-top: 12px; font-size: 0.82rem; color: rgba(255,255,255,.35); line-height: 1.6; max-width: 300px; }
+    .footer-contact { margin-top: 16px; font-size: 0.8rem; color: rgba(255,255,255,.4); }
+    .footer-contact a { color: #5AC4DE; text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; }
+    .footer-col-title { font-size: 0.68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 16px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.82rem; color: rgba(255,255,255,.45); text-decoration: none; transition: color .14s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { max-width: var(--mw); margin: 32px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,.25); }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      :root { --mw: 100%; }
+      .sect { padding: 72px 20px; }
+      .intel-hero { padding: 108px 20px 72px; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+  </style>
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon"       href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180"    href="/apple-touch-icon.png" />
+
+  <!-- Google Search: Organisation structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Waypoint",
+    "url": "https://waypoint-geoint.com",
+    "logo": "https://waypoint-geoint.com/apple-touch-icon.png",
+    "description": "Geospatial Data Generation & Intelligence — human-validated, QA-driven datasets and workflows.",
+    "sameAs": [
+      "https://www.linkedin.com/company/waypoint-geospatial-intelligence/"
+    ]
+  }
+  </script>
+
+  <!-- Vercel Web Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAV
+  ═══════════════════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">Waypoint</a>
+      <ul class="nav-links">
+        <li class="nav-dropdown">
+          <a href="/products/solance/" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Products<svg class="nav-caret" width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <ul class="nav-menu">
+            <li><a href="/products/solance/">Solance</a></li>
+          </ul>
+        </li>
+        <li class="nav-dropdown">
+          <a href="/intelligence/" class="nav-drop-toggle" aria-haspopup="true" aria-expanded="false">Intelligence<svg class="nav-caret" width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <ul class="nav-menu">
+            <li><a href="/intelligence/nepal-tibet-flood/">Nepal–Tibet Flood Replay</a></li>
+          </ul>
+        </li>
+        <li><a href="/#what">Capabilities</a></li>
+        <li><a href="/#why">Why Waypoint</a></li>
+        <li><a href="/#principle">Our Principle</a></li>
+        <li><a href="/#process">Process</a></li>
+        <li><a href="/#industries">Industries</a></li>
+      </ul>
+      <a href="/#contact" class="nav-cta">Book a Consultation</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <header class="intel-hero">
+    <div class="intel-hero-inner">
+      <span class="eyebrow eyebrow--light">Intelligence</span>
+      <h1>Interactive geospatial intelligence, built to explore.</h1>
+      <p class="lead">
+        Browser-based 3D replays and explorers built on real satellite and sensor data —
+        the same kind of evidence stack our teams use to reconstruct events, check precursor
+        signals, and communicate what happened, and why it mattered.
+      </p>
+    </div>
+  </header>
+
+  <!-- ═══════════════ DEMO GRID ═══════════════ -->
+  <section class="sect">
+    <div class="wrap">
+      <div class="sect-header fi">
+        <span class="eyebrow">Demos</span>
+        <h2>Interactive replays</h2>
+        <p>Self-contained, data-driven demos that run entirely in your browser.</p>
+      </div>
+
+      <div class="intel-grid fi">
+        <a class="intel-card" href="/intelligence/nepal-tibet-flood/">
+          <div class="intel-card-media">
+            <span class="intel-card-badge">Interactive 3D Demo</span>
+            <img src="img/nepal-tibet-flood-card.webp" width="1146" height="600" alt="3D terrain replay of the Nepal–Tibet glacier-collapse debris flood (Rasuwa corridor), with signal, event and impact panels" />
+          </div>
+          <div class="intel-card-body">
+            <span class="eyebrow">Nepal–Tibet Flood · Rasuwa Corridor</span>
+            <h3>Nepal–Tibet Flood Replay</h3>
+            <p>A 3D terrain replay of the August 2026 Nepal–Tibet glacier-collapse debris flood (Rasuwa corridor) — precursor signals, event timeline, and modeled impact.</p>
+            <span class="intel-card-meta">
+              Explore the replay
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M3 11L11 3M11 3H4M11 3V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BRAND LINE ═══════════════ -->
+  <section class="statement-sect">
+    <div class="statement-inner fi">
+      <div class="statement-rule"></div>
+      <h2>Built by Waypoint, part of the Waypoint <em>geospatial intelligence</em> product line.</h2>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner wrap">
+
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">Waypoint</a>
+        <p class="footer-desc">
+          Geospatial Data Generation & Intelligence — human-validated, QA-driven, and built for operational reliability.
+        </p>
+        <p class="footer-contact">
+          <a href="mailto:hello@waypoint-geoint.com">hello@waypoint-geoint.com</a>
+        </p>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Navigation</p>
+        <ul class="footer-links">
+          <li><a href="/#what">Capabilities</a></li>
+          <li><a href="/#why">Why Waypoint</a></li>
+          <li><a href="/#principle">Our Principle</a></li>
+          <li><a href="/#process">Process</a></li>
+          <li><a href="/#industries">Industries</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Connect</p>
+        <ul class="footer-links">
+          <li>
+            <a href="https://www.linkedin.com/company/waypoint-geospatial-intelligence/?viewAsMember=true"
+               target="_blank" rel="noopener" aria-label="LinkedIn">
+              LinkedIn
+            </a>
+          </li>
+          <li><a href="mailto:hello@waypoint-geoint.com">Email us</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom wrap">
+      <p class="footer-copy">&copy; 2026 Waypoint. All rights reserved.</p>
+      <p class="footer-copy">Geospatial Data Generation &amp; Intelligence</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPT
+  ═══════════════════════════════════════════════════════ -->
+  <script>
+  (function () {
+
+    var nav = document.getElementById('nav');
+    function onScroll() {
+      if (window.scrollY > 60) { nav.classList.add('scrolled'); }
+      else { nav.classList.remove('scrolled'); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fi').forEach(function (el) { io.observe(el); });
+
+  }());
+  </script>
+
+</body>
+</html>
