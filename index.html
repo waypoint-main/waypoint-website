@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Waypoint: Geospatial Data Generation & Intelligence</title>
+  <meta name="description" content="Waypoint is a DaaS + SaaS company for geospatial data generation and intelligence, turning satellite, LiDAR, aerial, and sensor data into GeoAI-ready datasets and software." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800&display=swap" rel="stylesheet" />
@@ -468,6 +469,91 @@
       background: var(--a);
       flex-shrink: 0;
     }
+
+    /* Card 3: spans both columns, horizontal layout — the software layer bridging 01 and 02 */
+    .cap-card--wide {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: stretch;
+    }
+    .cap-card--wide .cap-card-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .cap-card--wide .cap-card-top {
+      padding: 28px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .cap-card--wide .cap-card-body {
+      padding: 20px 28px 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .cap-card--wide .cap-card-body-text { max-width: 300px; flex-shrink: 0; }
+    .cap-card--wide .cap-card-body-text p { margin-bottom: 0; }
+    .cap-card--wide .cap-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    /* ─── Card 3 media: abstract console mockup (illustrative, not real data) ─── */
+    .cap-card-media--software {
+      width: 230px;
+      flex-shrink: 0;
+      align-self: stretch;
+      background: var(--a-d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .csm-window {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--b);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(15,94,122,.14);
+    }
+    .csm-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 11px;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--b);
+    }
+    .csm-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--b); display: block; }
+    .csm-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .csm-row { display: flex; align-items: center; gap: 8px; }
+    .csm-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
+    .csm-lines { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .csm-line { display: block; height: 5px; border-radius: 3px; background: var(--a); }
+    .csm-line--1 { width: 82%; opacity: .5; }
+    .csm-line--2 { width: 52%; opacity: .25; }
+    .csm-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 38px;
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px solid var(--b);
+    }
+    .csm-chart-bar { flex: 1; background: var(--a); opacity: .8; border-radius: 2px 2px 0 0; }
 
     /* ─── Real-world imagery in capability cards ─────────── */
     .cap-card-img {
@@ -1101,7 +1187,7 @@
       .nav-links { display: none; }
       .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 60px 0 60px; }
       .hero-vis { display: none; }
-      /* 2 cap cards stay side-by-side at tablet */
+      /* 3 cap cards stay side-by-side at tablet */
       .why-layout { grid-template-columns: 1fr; gap: 44px; }
       .process-steps { grid-template-columns: 1fr 1fr; }
       .process-steps::before { display: none; }
@@ -1115,6 +1201,13 @@
       :root { --mw: 100%; }
       .sect { padding: 72px 20px; }
       .cap-grid { grid-template-columns: 1fr; }
+      .cap-card--wide { flex-direction: column; align-items: stretch; }
+      .cap-card--wide .cap-card-main { flex-direction: column; align-items: stretch; gap: 0; }
+      .cap-card--wide .cap-card-top { flex-direction: row; justify-content: space-between; }
+      .cap-card--wide .cap-card-body { padding: 0 28px 28px; flex-direction: column; align-items: stretch; }
+      .cap-card--wide .cap-card-body-text { max-width: none; flex-shrink: 1; width: 100%; }
+      .cap-card--wide .cap-list { width: 100%; }
+      .cap-card-media--software { width: 100%; padding: 0 28px 28px; }
       .process-steps { grid-template-columns: 1fr; }
       .why-features { grid-template-columns: 1fr; }
       .ind-grid { grid-template-columns: 1fr 1fr; }
@@ -1406,6 +1499,7 @@
         </div>
 
         <div class="hero-badges">
+          <span class="hero-badge">DaaS + SaaS</span>
           <span class="hero-badge">Human-validated workflows</span>
           <span class="hero-badge">Multi-layer QA</span>
           <span class="hero-badge">GeoAI-ready datasets</span>
@@ -1631,6 +1725,164 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════════════
+       SECTION 2 — WHAT WE DO
+  ═══════════════════════════════════════════════════════ -->
+  <section id="what" class="sect">
+    <div class="wrap">
+      <div class="sect-header fi">
+        <span class="eyebrow">Capabilities</span>
+        <h2>Built for Reliable<br>Geospatial Intelligence</h2>
+        <p>Data generation, geospatial intelligence, and the software to put both to work. For research labs, geospatial teams, and enterprises.</p>
+      </div>
+
+      <div class="cap-grid">
+
+        <!-- Card 1 -->
+        <div class="cap-card fi d1">
+          <div class="compare">
+            <div class="compare-back">
+              <img src="sample-figures/solar.png" class="compare-img"
+                   alt="Raw aerial imagery before annotation" loading="lazy" />
+            </div>
+            <div class="compare-front">
+              <img src="sample-figures/solar-panels.png" class="compare-img"
+                   alt="Solar panel installations annotated on aerial imagery" loading="lazy" />
+            </div>
+            <div class="compare-div">
+              <div class="compare-knob">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M4 2L1 7L4 12" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 2L13 7L10 12" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <span class="compare-lbl compare-lbl--l">Before</span>
+            <span class="compare-lbl compare-lbl--r">After</span>
+            <input type="range" class="compare-range" value="50" min="0" max="100"
+                   aria-label="Drag to compare before and after annotation" />
+          </div>
+          <div class="cap-card-top">
+            <div class="cap-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+              </svg>
+            </div>
+            <span class="cap-num">01</span>
+          </div>
+          <div class="cap-card-body">
+            <h3>Data Generation</h3>
+            <p>Structured geospatial data creation through human-led validation workflows and rigorous QA systems.</p>
+            <ul class="cap-list">
+              <li>Human validation at every stage</li>
+              <li>Structured labeling frameworks</li>
+              <li>Multi-layer QA workflows</li>
+              <li>Ground truth creation &amp; verification</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="cap-card fi d2">
+          <div class="layer-slide-wrap">
+            <img src="sample-figures/geoint.png"
+                 alt="Layered spatial analysis diagram" loading="lazy" />
+            <span class="ls-lbl ls-lbl-1">Layered Spatial Analysis</span>
+            <span class="ls-lbl ls-lbl-2">Environmental &amp; Infrastructure Monitoring</span>
+            <span class="ls-lbl ls-lbl-3">Geospatial Analysis &amp; GIS Layers</span>
+            <span class="ls-lbl ls-lbl-4">Intelligence Outputs</span>
+          </div>
+          <div class="cap-card-top">
+            <div class="cap-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="10" cy="10" r="3"   stroke="currentColor" stroke-width="1.4"/>
+                <line x1="10" y1="2.5" x2="10" y2="4.5"   stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="10" y1="15.5" x2="10" y2="17.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="2.5" y1="10" x2="4.5" y2="10"   stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="15.5" y1="10" x2="17.5" y2="10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="cap-num">02</span>
+          </div>
+          <div class="cap-card-body">
+            <h3>Geospatial Intelligence</h3>
+            <p>From GeoAI model validation to spatial analysis and change detection: the complete intelligence workflow.</p>
+            <ul class="cap-list">
+              <li>GeoAI model-ready dataset production</li>
+              <li>Human-in-the-loop validation pipelines</li>
+              <li>Spatial analysis &amp; change detection</li>
+              <li>Environmental &amp; infrastructure monitoring</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 3 — spans both columns below; the software layer that connects data generation and intelligence -->
+        <div class="cap-card cap-card--wide fi d3">
+          <div class="cap-card-main">
+            <div class="cap-card-top">
+              <div class="cap-icon">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M6.5 6L2.5 10L6.5 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M13.5 6L17.5 10L13.5 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="11.5" y1="3.5" x2="8.5" y2="16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="cap-num">03</span>
+            </div>
+            <div class="cap-card-body">
+              <div class="cap-card-body-text">
+                <h3>Custom Software Development</h3>
+                <p>Cross-industry geospatial software that turns validated data into automated workflows and operational decisions.</p>
+              </div>
+              <ul class="cap-list">
+                <li>Custom dashboards &amp; tooling</li>
+                <li>Workflow automation</li>
+                <li>Integration with existing systems</li>
+                <li>Built around your operational decisions</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Abstract console mockup — illustrative only, no real data -->
+          <div class="cap-card-media cap-card-media--software" aria-hidden="true">
+            <div class="csm-window">
+              <div class="csm-bar"><i></i><i></i><i></i></div>
+              <div class="csm-body">
+                <div class="csm-row">
+                  <span class="csm-dot vn"></span>
+                  <div class="csm-lines">
+                    <span class="csm-line csm-line--1"></span>
+                    <span class="csm-line csm-line--2"></span>
+                  </div>
+                </div>
+                <div class="csm-row">
+                  <span class="csm-dot vn d2"></span>
+                  <div class="csm-lines">
+                    <span class="csm-line csm-line--1" style="width:65%"></span>
+                    <span class="csm-line csm-line--2" style="width:40%"></span>
+                  </div>
+                </div>
+                <div class="csm-chart">
+                  <span class="csm-chart-bar" style="height:40%"></span>
+                  <span class="csm-chart-bar" style="height:68%"></span>
+                  <span class="csm-chart-bar" style="height:52%"></span>
+                  <span class="csm-chart-bar" style="height:94%"></span>
+                  <span class="csm-chart-bar" style="height:60%"></span>
+                  <span class="csm-chart-bar" style="height:78%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
        SECTION — HUMAN-IN-THE-LOOP (OUR PRINCIPLE)
   ═══════════════════════════════════════════════════════ -->
   <section id="principle" class="sect alt-sect">
@@ -1760,108 +2012,6 @@
            It's <em>"Where does human judgment add the most value, and how do we structure it?"</em></p>
       </div>
 
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════════
-       SECTION 2 — WHAT WE DO
-  ═══════════════════════════════════════════════════════ -->
-  <section id="what" class="sect">
-    <div class="wrap">
-      <div class="sect-header fi">
-        <span class="eyebrow">Capabilities</span>
-        <h2>Built for Reliable<br>Geospatial Intelligence</h2>
-        <p>We help organizations generate structured, usable geospatial intelligence from fragmented data sources.</p>
-      </div>
-
-      <div class="cap-grid">
-
-        <!-- Card 1 -->
-        <div class="cap-card fi d1">
-          <div class="compare">
-            <div class="compare-back">
-              <img src="sample-figures/solar.png" class="compare-img"
-                   alt="Raw aerial imagery before annotation" loading="lazy" />
-            </div>
-            <div class="compare-front">
-              <img src="sample-figures/solar-panels.png" class="compare-img"
-                   alt="Solar panel installations annotated on aerial imagery" loading="lazy" />
-            </div>
-            <div class="compare-div">
-              <div class="compare-knob">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M4 2L1 7L4 12" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M10 2L13 7L10 12" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-            <span class="compare-lbl compare-lbl--l">Before</span>
-            <span class="compare-lbl compare-lbl--r">After</span>
-            <input type="range" class="compare-range" value="50" min="0" max="100"
-                   aria-label="Drag to compare before and after annotation" />
-          </div>
-          <div class="cap-card-top">
-            <div class="cap-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
-                <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
-                <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
-                <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
-              </svg>
-            </div>
-            <span class="cap-num">01</span>
-          </div>
-          <div class="cap-card-body">
-            <h3>Data Generation</h3>
-            <p>Structured geospatial data creation through human-led validation workflows and rigorous QA systems.</p>
-            <ul class="cap-list">
-              <li>Human validation at every stage</li>
-              <li>Structured labeling frameworks</li>
-              <li>Multi-layer QA workflows</li>
-              <li>Ground truth creation &amp; verification</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="cap-card fi d2">
-          <div class="layer-slide-wrap">
-            <img src="sample-figures/geoint.png"
-                 alt="Layered spatial analysis diagram" loading="lazy" />
-            <span class="ls-lbl ls-lbl-1">Layered Spatial Analysis</span>
-            <span class="ls-lbl ls-lbl-2">Environmental &amp; Infrastructure Monitoring</span>
-            <span class="ls-lbl ls-lbl-3">Geospatial Analysis &amp; GIS Layers</span>
-            <span class="ls-lbl ls-lbl-4">Intelligence Outputs</span>
-          </div>
-          <div class="cap-card-top">
-            <div class="cap-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/>
-                <circle cx="10" cy="10" r="3"   stroke="currentColor" stroke-width="1.4"/>
-                <line x1="10" y1="2.5" x2="10" y2="4.5"   stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="10" y1="15.5" x2="10" y2="17.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="2.5" y1="10" x2="4.5" y2="10"   stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="15.5" y1="10" x2="17.5" y2="10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="cap-num">02</span>
-          </div>
-          <div class="cap-card-body">
-            <h3>Geospatial Intelligence</h3>
-            <p>From GeoAI model validation to spatial analysis and change detection: the complete intelligence workflow.</p>
-            <ul class="cap-list">
-              <li>GeoAI model-ready dataset production</li>
-              <li>Human-in-the-loop validation pipelines</li>
-              <li>Spatial analysis &amp; change detection</li>
-              <li>Environmental &amp; infrastructure monitoring</li>
-            </ul>
-          </div>
-        </div>
-
-
-
-
-      </div>
     </div>
   </section>
 
@@ -2172,7 +2322,7 @@
       <div class="footer-brand">
         <a href="#" class="footer-logo">Waypoint</a>
         <p class="footer-desc">
-          Geospatial Data Generation & Intelligence: human-validated, QA-driven, and built for operational reliability.
+          A DaaS + SaaS company for geospatial data generation and intelligence: human-validated, QA-driven, and built for operational reliability.
         </p>
         <p class="footer-contact">
           <a href="mailto:hello@waypoint-geoint.com">hello@waypoint-geoint.com</a>
