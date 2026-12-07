@@ -1872,6 +1872,10 @@
               </div>
               <div class="csm2-flow">
                 <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <clipPath id="nodeClip01"><circle cx="110" cy="60" r="24"/></clipPath>
+                    <clipPath id="nodeClip02"><circle cx="490" cy="60" r="24"/></clipPath>
+                  </defs>
                   <!-- connecting lines: 01 Data Generation → 03 Custom Software → 02 Geospatial Intelligence -->
                   <path class="flow-l" d="M134,60 L266,60" stroke="var(--a)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".6"/>
                   <path class="flow-l" d="M334,60 L466,60" stroke="var(--a)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".6" style="animation-delay:.4s"/>
@@ -1881,14 +1885,9 @@
                   <path d="M300,110 L300,122" stroke="var(--b)" stroke-width="1.4"/>
                   <path d="M300,110 L380,110 L380,122" fill="none" stroke="var(--b)" stroke-width="1.4"/>
 
-                  <!-- node 01: Data Generation -->
-                  <circle cx="110" cy="60" r="24" fill="var(--a-d)" stroke="var(--b)" stroke-width="1.2"/>
-                  <g transform="translate(97,47) scale(0.65)" stroke="var(--a)" opacity=".85">
-                    <rect x="2" y="2" width="7" height="7" rx="1.5" stroke-width="1.6" fill="none"/>
-                    <rect x="11" y="2" width="7" height="7" rx="1.5" stroke-width="1.6" fill="none"/>
-                    <rect x="2" y="11" width="7" height="7" rx="1.5" stroke-width="1.6" fill="none"/>
-                    <rect x="11" y="11" width="7" height="7" rx="1.5" stroke-width="1.6" fill="none" opacity=".5"/>
-                  </g>
+                  <!-- node 01: Data Generation — actual card 01 imagery, not a redrawn icon -->
+                  <image href="sample-figures/thumb-data-generation.jpg" x="86" y="36" width="48" height="48" clip-path="url(#nodeClip01)" preserveAspectRatio="xMidYMid slice"/>
+                  <circle cx="110" cy="60" r="24" fill="none" stroke="var(--a)" stroke-width="1.4"/>
                   <text x="110" y="100" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="var(--t3)">Data Generation</text>
                   <text x="110" y="111" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="7.5" fill="var(--t3)" opacity=".7">01</text>
 
@@ -1901,14 +1900,9 @@
                   </g>
                   <text x="300" y="104" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--a)">Custom Software</text>
 
-                  <!-- node 02: Geospatial Intelligence -->
-                  <circle cx="490" cy="60" r="24" fill="var(--a-d)" stroke="var(--b)" stroke-width="1.2"/>
-                  <g transform="translate(477,47) scale(0.65)" stroke="var(--a)" opacity=".85" fill="none">
-                    <circle cx="10" cy="10" r="7.5" stroke-width="1.6"/>
-                    <circle cx="10" cy="10" r="3" stroke-width="1.6"/>
-                    <line x1="10" y1="2.5" x2="10" y2="4.5" stroke-width="1.6" stroke-linecap="round"/>
-                    <line x1="10" y1="15.5" x2="10" y2="17.5" stroke-width="1.6" stroke-linecap="round"/>
-                  </g>
+                  <!-- node 02: Geospatial Intelligence — actual card 02 imagery, not a redrawn icon -->
+                  <image href="sample-figures/thumb-geo-intelligence.jpg" x="466" y="36" width="48" height="48" clip-path="url(#nodeClip02)" preserveAspectRatio="xMidYMid slice"/>
+                  <circle cx="490" cy="60" r="24" fill="none" stroke="var(--a)" stroke-width="1.4"/>
                   <text x="490" y="100" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="var(--t3)">Geospatial Intel.</text>
                   <text x="490" y="111" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="7.5" fill="var(--t3)" opacity=".7">02</text>
 
