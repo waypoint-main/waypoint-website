@@ -507,88 +507,107 @@
       min-width: 260px;
     }
 
-    /* ─── Card 3 media: abstract console mockup (illustrative, not real data) ─── */
+    /* ─── Bridge: connects the real 01 and 02 cards into 03 ─── */
+    .cap-bridge {
+      grid-column: 1 / -1;
+      position: relative;
+      height: 56px;
+      margin: -8px 0 -12px;
+    }
+    .cap-bridge svg { width: 100%; height: 100%; display: block; }
+    .cap-bridge-dot {
+      position: absolute;
+      top: -4px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--a);
+      opacity: .45;
+      transform: translateX(-50%);
+    }
+    .cap-bridge-dot--l { left: 24.57%; }
+    .cap-bridge-dot--r { left: 75.43%; }
+
+    /* ─── Card 3 media: the software hub and what it produces ─── */
     .cap-card-media--console {
-      height: 230px;
+      position: relative;
       background: var(--bg-2);
       border-bottom: 1px solid var(--b);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .csm2-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 11px 16px;
-      background: #fff;
-      border-bottom: 1px solid var(--b);
-      flex-shrink: 0;
-    }
-    .csm2-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--b); display: block; }
-    .csm2-bar-title { margin-left: 8px; font-size: 0.72rem; color: var(--t3); letter-spacing: .02em; }
-    .csm2-bar-tag {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--a);
-      background: var(--a-d);
-      padding: 3px 9px;
-      border-radius: 20px;
-    }
-    .csm2-bar-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
-    .csm2-body { flex: 1; display: flex; min-height: 0; }
-    .csm2-rail {
-      width: 44px;
-      flex-shrink: 0;
-      background: #fff;
-      border-right: 1px solid var(--b);
+      padding: 30px 28px 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      padding: 16px 0;
     }
-    .csm2-rail-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--b); }
-    .csm2-rail-dot--active { background: var(--a); }
-    .csm2-flow {
-      flex: 1;
-      min-width: 0;
-      background: #fff;
+    /* continues the bridge from the cards above down into the hub */
+    .cap-card-media--console::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      width: 1px; height: 30px;
+      background: var(--a);
+      opacity: .4;
+      transform: translateX(-50%);
+    }
+    .csw-hub { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+    .csw-hub-icon {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: var(--a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: cswPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes cswPulse {
+      0%, 100% { box-shadow: 0 8px 20px rgba(15,94,122,.25), 0 0 0 0 rgba(15,94,122,.32); }
+      50%      { box-shadow: 0 8px 20px rgba(15,94,122,.25), 0 0 0 13px rgba(15,94,122,0); }
+    }
+    .csw-hub-label { font-size: 0.8rem; font-weight: 600; color: var(--a); letter-spacing: -0.01em; }
+
+    .csw-outputs {
       position: relative;
-    }
-    .csm2-flow svg { width: 100%; height: 100%; display: block; }
-    .csm2-panel {
-      width: 180px;
-      flex-shrink: 0;
-      background: #fff;
-      border-left: 1px solid var(--b);
-      padding: 16px;
       display: flex;
-      flex-direction: column;
       gap: 14px;
+      width: min(640px, 100%);
+      margin-top: 44px;
     }
-    .csm2-stat { display: flex; align-items: center; gap: 8px; }
-    .csm2-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
-    .csm2-lines { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .csm2-line { display: block; height: 5px; border-radius: 3px; background: var(--a); }
-    .csm2-line--1 { width: 82%; opacity: .5; }
-    .csm2-line--2 { width: 52%; opacity: .25; }
-    .csm2-chart {
+    /* stem down from the hub, then a rail across the three outputs */
+    .csw-outputs::after {
+      content: ''; position: absolute;
+      top: -30px; left: 50%;
+      width: 1px; height: 15px;
+      background: var(--b);
+      transform: translateX(-50%);
+    }
+    .csw-outputs::before {
+      content: ''; position: absolute;
+      top: -15px;
+      left: calc((100% - 28px) / 6);
+      right: calc((100% - 28px) / 6);
+      height: 1px;
+      background: var(--b);
+    }
+    .csw-out {
+      position: relative;
+      flex: 1;
       display: flex;
-      align-items: flex-end;
-      gap: 5px;
-      height: 44px;
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid var(--b);
+      align-items: center;
+      gap: 9px;
+      background: #fff;
+      border: 1px solid var(--b);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--t2);
     }
-    .csm2-chart span { flex: 1; background: var(--a); opacity: .8; border-radius: 2px 2px 0 0; }
+    .csw-out::before {
+      content: ''; position: absolute;
+      top: -15px; left: 50%;
+      width: 1px; height: 15px;
+      background: var(--b);
+    }
+    .csw-out svg { color: var(--a); flex-shrink: 0; }
 
     /* ─── Real-world imagery in capability cards ─────────── */
     .cap-card-img {
@@ -1241,9 +1260,12 @@
       .cap-card-lower .cap-card-body { padding: 0 28px 28px; flex-direction: column; align-items: stretch; }
       .cap-card-lower .cap-card-body-text { max-width: none; flex-shrink: 1; width: 100%; }
       .cap-card-lower .cap-list { width: 100%; }
-      .cap-card-media--console { height: 190px; }
-      .csm2-panel { width: 130px; }
-      .csm2-bar-title { display: none; }
+      /* the bridge anchors to two side-by-side cards; meaningless once they stack */
+      .cap-bridge { display: none; }
+      .cap-card-media--console { padding: 26px 20px 28px; }
+      .csw-outputs { flex-direction: column; margin-top: 30px; }
+      .csw-outputs::before, .csw-out::before { display: none; }
+      .csw-outputs::after { top: -22px; height: 22px; }
       .process-steps { grid-template-columns: 1fr; }
       .why-features { grid-template-columns: 1fr; }
       .ind-grid { grid-template-columns: 1fr 1fr; }
@@ -1853,84 +1875,56 @@
           </div>
         </div>
 
-        <!-- Card 3 — spans both columns below; the software layer that connects data generation and intelligence -->
+        <!-- Bridge: the real 01 and 02 cards above feed down into 03 -->
+        <div class="cap-bridge" aria-hidden="true">
+          <span class="cap-bridge-dot cap-bridge-dot--l"></span>
+          <span class="cap-bridge-dot cap-bridge-dot--r"></span>
+          <svg viewBox="0 0 1160 56" preserveAspectRatio="none">
+            <path d="M285,0 C285,36 580,20 580,56" fill="none" stroke="var(--a)" stroke-width="1.5" opacity=".4" vector-effect="non-scaling-stroke"/>
+            <path d="M875,0 C875,36 580,20 580,56" fill="none" stroke="var(--a)" stroke-width="1.5" opacity=".4" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <!-- Card 3 — the software layer the two cards above feed into -->
         <div class="cap-card cap-card--wide fi d3">
 
-          <!-- Abstract console mockup — illustrative only, no real data -->
           <div class="cap-card-media cap-card-media--console" aria-hidden="true">
-            <div class="csm2-bar">
-              <i></i><i></i><i></i>
-              <span class="csm2-bar-title">Custom Pipeline Builder</span>
-              <span class="csm2-bar-tag"><span class="csm2-bar-tag-dot vn"></span>Live</span>
-            </div>
-            <div class="csm2-body">
-              <div class="csm2-rail">
-                <span class="csm2-rail-dot csm2-rail-dot--active"></span>
-                <span class="csm2-rail-dot"></span>
-                <span class="csm2-rail-dot"></span>
-                <span class="csm2-rail-dot"></span>
-              </div>
-              <div class="csm2-flow">
-                <svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <clipPath id="nodeClip01"><circle cx="110" cy="60" r="24"/></clipPath>
-                    <clipPath id="nodeClip02"><circle cx="490" cy="60" r="24"/></clipPath>
-                  </defs>
-                  <!-- connecting lines: 01 Data Generation → 03 Custom Software → 02 Geospatial Intelligence -->
-                  <path class="flow-l" d="M134,60 L266,60" stroke="var(--a)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".6"/>
-                  <path class="flow-l" d="M334,60 L466,60" stroke="var(--a)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".6" style="animation-delay:.4s"/>
-                  <!-- output branches from 03 -->
-                  <path d="M300,92 L300,110" stroke="var(--b)" stroke-width="1.4"/>
-                  <path d="M300,110 L220,110 L220,122" fill="none" stroke="var(--b)" stroke-width="1.4"/>
-                  <path d="M300,110 L300,122" stroke="var(--b)" stroke-width="1.4"/>
-                  <path d="M300,110 L380,110 L380,122" fill="none" stroke="var(--b)" stroke-width="1.4"/>
-
-                  <!-- node 01: Data Generation — actual card 01 imagery, not a redrawn icon -->
-                  <image href="sample-figures/thumb-data-generation.jpg" x="86" y="36" width="48" height="48" clip-path="url(#nodeClip01)" preserveAspectRatio="xMidYMid slice"/>
-                  <circle cx="110" cy="60" r="24" fill="none" stroke="var(--a)" stroke-width="1.4"/>
-                  <text x="110" y="100" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="var(--t3)">Data Generation</text>
-                  <text x="110" y="111" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="7.5" fill="var(--t3)" opacity=".7">01</text>
-
-                  <!-- node 03: Custom Software (bridge, emphasized) -->
-                  <circle class="vn" cx="300" cy="60" r="32" fill="var(--a)"/>
-                  <g transform="translate(285,45) scale(0.75)" stroke="#fff">
-                    <path d="M6.5 6L2.5 10L6.5 14" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M13.5 6L17.5 10L13.5 14" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line x1="11.5" y1="3.5" x2="8.5" y2="16.5" stroke-width="1.8" stroke-linecap="round"/>
-                  </g>
-                  <text x="300" y="104" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--a)">Custom Software</text>
-
-                  <!-- node 02: Geospatial Intelligence — actual card 02 imagery, not a redrawn icon -->
-                  <image href="sample-figures/thumb-geo-intelligence.jpg" x="466" y="36" width="48" height="48" clip-path="url(#nodeClip02)" preserveAspectRatio="xMidYMid slice"/>
-                  <circle cx="490" cy="60" r="24" fill="none" stroke="var(--a)" stroke-width="1.4"/>
-                  <text x="490" y="100" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="var(--t3)">Geospatial Intel.</text>
-                  <text x="490" y="111" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="7.5" fill="var(--t3)" opacity=".7">02</text>
-
-                  <!-- output chips -->
-                  <rect x="182" y="122" width="76" height="20" rx="10" fill="#fff" stroke="var(--b)" stroke-width="1"/>
-                  <text x="220" y="135.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="7.5" fill="var(--t2)">Dashboards</text>
-                  <rect x="262" y="122" width="76" height="20" rx="10" fill="#fff" stroke="var(--b)" stroke-width="1"/>
-                  <text x="300" y="135.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="7.5" fill="var(--t2)">Automation</text>
-                  <rect x="342" y="122" width="76" height="20" rx="10" fill="#fff" stroke="var(--b)" stroke-width="1"/>
-                  <text x="380" y="135.5" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="7.5" fill="var(--t2)">Integrations</text>
+            <div class="csw-hub">
+              <span class="csw-hub-icon">
+                <svg width="24" height="24" viewBox="0 0 20 20" fill="none">
+                  <path d="M6.5 6L2.5 10L6.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M13.5 6L17.5 10L13.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="11.5" y1="3.5" x2="8.5" y2="16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
+              </span>
+              <span class="csw-hub-label">Custom Software</span>
+            </div>
+
+            <div class="csw-outputs">
+              <div class="csw-out">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                  <rect x="2" y="2" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/>
+                  <line x1="5.5" y1="12.5" x2="5.5" y2="9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="9" y1="12.5" x2="9" y2="6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="12.5" y1="12.5" x2="12.5" y2="10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Dashboards
               </div>
-              <div class="csm2-panel">
-                <div class="csm2-stat">
-                  <span class="csm2-dot vn"></span>
-                  <div class="csm2-lines"><span class="csm2-line csm2-line--1"></span><span class="csm2-line csm2-line--2"></span></div>
-                </div>
-                <div class="csm2-stat">
-                  <span class="csm2-dot vn d2"></span>
-                  <div class="csm2-lines"><span class="csm2-line csm2-line--1" style="width:60%"></span><span class="csm2-line csm2-line--2" style="width:38%"></span></div>
-                </div>
-                <div class="csm2-chart">
-                  <span style="height:42%"></span>
-                  <span style="height:70%"></span>
-                  <span style="height:55%"></span>
-                  <span style="height:92%"></span>
-                  <span style="height:62%"></span>
-                </div>
+              <div class="csw-out">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                  <path d="M3 6.5h6.5a3 3 0 0 1 3 3v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M10.5 9.5l2 2 2-2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="1.5" y="4" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+                Automation
+              </div>
+              <div class="csw-out">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                  <path d="M7 11l4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M9.5 4.5l1-1a3 3 0 0 1 4.2 4.2l-1 1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M8.5 13.5l-1 1a3 3 0 0 1-4.2-4.2l1-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                Integrations
               </div>
             </div>
           </div>
