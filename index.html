@@ -470,27 +470,25 @@
       flex-shrink: 0;
     }
 
-    /* Card 3: spans both columns, horizontal layout — the software layer bridging 01 and 02 */
+    /* Card 3: spans both columns, full-width media on top — the software layer bridging 01 and 02 */
     .cap-card--wide {
       grid-column: 1 / -1;
       display: flex;
-      align-items: stretch;
+      flex-direction: column;
     }
-    .cap-card--wide .cap-card-main {
-      flex: 1;
-      min-width: 0;
+    .cap-card-lower {
       display: flex;
       align-items: center;
       gap: 36px;
     }
-    .cap-card--wide .cap-card-top {
+    .cap-card-lower .cap-card-top {
       padding: 28px;
       flex-direction: column;
       align-items: center;
       gap: 12px;
       flex-shrink: 0;
     }
-    .cap-card--wide .cap-card-body {
+    .cap-card-lower .cap-card-body {
       padding: 20px 28px 20px 0;
       display: flex;
       align-items: center;
@@ -499,9 +497,9 @@
       flex: 1;
       min-width: 0;
     }
-    .cap-card--wide .cap-card-body-text { max-width: 300px; flex-shrink: 0; }
-    .cap-card--wide .cap-card-body-text p { margin-bottom: 0; }
-    .cap-card--wide .cap-list {
+    .cap-card-lower .cap-card-body-text { max-width: 300px; flex-shrink: 0; }
+    .cap-card-lower .cap-card-body-text p { margin-bottom: 0; }
+    .cap-card-lower .cap-list {
       flex-direction: row;
       flex-wrap: wrap;
       gap: 10px 28px;
@@ -510,50 +508,89 @@
     }
 
     /* ─── Card 3 media: abstract console mockup (illustrative, not real data) ─── */
-    .cap-card-media--software {
-      width: 230px;
-      flex-shrink: 0;
-      align-self: stretch;
-      background: var(--a-d);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .csm-window {
-      width: 100%;
-      background: #fff;
-      border: 1px solid var(--b);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 14px 30px rgba(15,94,122,.14);
-    }
-    .csm-bar {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 9px 11px;
+    .cap-card-media--console {
+      height: 230px;
       background: var(--bg-2);
       border-bottom: 1px solid var(--b);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
-    .csm-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--b); display: block; }
-    .csm-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .csm-row { display: flex; align-items: center; gap: 8px; }
-    .csm-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
-    .csm-lines { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .csm-line { display: block; height: 5px; border-radius: 3px; background: var(--a); }
-    .csm-line--1 { width: 82%; opacity: .5; }
-    .csm-line--2 { width: 52%; opacity: .25; }
-    .csm-chart {
+    .csm2-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--b);
+      flex-shrink: 0;
+    }
+    .csm2-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--b); display: block; }
+    .csm2-bar-title { margin-left: 8px; font-size: 0.72rem; color: var(--t3); letter-spacing: .02em; }
+    .csm2-bar-tag {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--a);
+      background: var(--a-d);
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .csm2-bar-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
+    .csm2-body { flex: 1; display: flex; min-height: 0; }
+    .csm2-rail {
+      width: 44px;
+      flex-shrink: 0;
+      background: #fff;
+      border-right: 1px solid var(--b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+    }
+    .csm2-rail-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--b); }
+    .csm2-rail-dot--active { background: var(--a); }
+    .csm2-map {
+      flex: 1;
+      min-width: 0;
+      background:
+        radial-gradient(circle, rgba(15,94,122,.14) 1px, transparent 1px) 0 0 / 16px 16px,
+        var(--a-d);
+      position: relative;
+    }
+    .csm2-map svg { width: 100%; height: 100%; display: block; }
+    .csm2-panel {
+      width: 180px;
+      flex-shrink: 0;
+      background: #fff;
+      border-left: 1px solid var(--b);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .csm2-stat { display: flex; align-items: center; gap: 8px; }
+    .csm2-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ADE80; flex-shrink: 0; }
+    .csm2-lines { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .csm2-line { display: block; height: 5px; border-radius: 3px; background: var(--a); }
+    .csm2-line--1 { width: 82%; opacity: .5; }
+    .csm2-line--2 { width: 52%; opacity: .25; }
+    .csm2-chart {
       display: flex;
       align-items: flex-end;
-      gap: 4px;
-      height: 38px;
-      margin-top: 2px;
-      padding-top: 6px;
+      gap: 5px;
+      height: 44px;
+      margin-top: auto;
+      padding-top: 8px;
       border-top: 1px solid var(--b);
     }
-    .csm-chart-bar { flex: 1; background: var(--a); opacity: .8; border-radius: 2px 2px 0 0; }
+    .csm2-chart span { flex: 1; background: var(--a); opacity: .8; border-radius: 2px 2px 0 0; }
 
     /* ─── Real-world imagery in capability cards ─────────── */
     .cap-card-img {
@@ -1002,7 +1039,7 @@
       gap: 80px;
       align-items: start;
     }
-    .contact-meta h2 { margin-bottom: 16px; }
+    .contact-meta h2 { margin-bottom: 28px; }
     .contact-meta p  { font-size: 1rem; color: var(--t2); line-height: 1.7; margin-bottom: 32px; }
     .contact-detail {
       display: flex;
@@ -1201,13 +1238,14 @@
       :root { --mw: 100%; }
       .sect { padding: 72px 20px; }
       .cap-grid { grid-template-columns: 1fr; }
-      .cap-card--wide { flex-direction: column; align-items: stretch; }
-      .cap-card--wide .cap-card-main { flex-direction: column; align-items: stretch; gap: 0; }
-      .cap-card--wide .cap-card-top { flex-direction: row; justify-content: space-between; }
-      .cap-card--wide .cap-card-body { padding: 0 28px 28px; flex-direction: column; align-items: stretch; }
-      .cap-card--wide .cap-card-body-text { max-width: none; flex-shrink: 1; width: 100%; }
-      .cap-card--wide .cap-list { width: 100%; }
-      .cap-card-media--software { width: 100%; padding: 0 28px 28px; }
+      .cap-card-lower { flex-direction: column; align-items: stretch; gap: 0; }
+      .cap-card-lower .cap-card-top { flex-direction: row; justify-content: space-between; }
+      .cap-card-lower .cap-card-body { padding: 0 28px 28px; flex-direction: column; align-items: stretch; }
+      .cap-card-lower .cap-card-body-text { max-width: none; flex-shrink: 1; width: 100%; }
+      .cap-card-lower .cap-list { width: 100%; }
+      .cap-card-media--console { height: 190px; }
+      .csm2-panel { width: 130px; }
+      .csm2-bar-title { display: none; }
       .process-steps { grid-template-columns: 1fr; }
       .why-features { grid-template-columns: 1fr; }
       .ind-grid { grid-template-columns: 1fr 1fr; }
@@ -1467,7 +1505,6 @@
         <li><a href="#what">Capabilities</a></li>
         <li><a href="#why">Why Waypoint</a></li>
         <li><a href="#principle">Our Principle</a></li>
-        <li><a href="#process">Process</a></li>
         <li><a href="#industries">Industries</a></li>
       </ul>
       <a href="#contact" class="nav-cta">Book a Consultation</a>
@@ -1495,7 +1532,6 @@
 
         <div class="btn-group">
           <a href="#contact" class="btn btn-primary">Book a Consultation</a>
-          <a href="#process"  class="btn btn-outline-light">See How It Works</a>
         </div>
 
         <div class="hero-badges">
@@ -1821,7 +1857,51 @@
 
         <!-- Card 3 — spans both columns below; the software layer that connects data generation and intelligence -->
         <div class="cap-card cap-card--wide fi d3">
-          <div class="cap-card-main">
+
+          <!-- Abstract console mockup — illustrative only, no real data -->
+          <div class="cap-card-media cap-card-media--console" aria-hidden="true">
+            <div class="csm2-bar">
+              <i></i><i></i><i></i>
+              <span class="csm2-bar-title">Workflow Console &middot; Custom Build</span>
+              <span class="csm2-bar-tag"><span class="csm2-bar-tag-dot vn"></span>Live</span>
+            </div>
+            <div class="csm2-body">
+              <div class="csm2-rail">
+                <span class="csm2-rail-dot csm2-rail-dot--active"></span>
+                <span class="csm2-rail-dot"></span>
+                <span class="csm2-rail-dot"></span>
+                <span class="csm2-rail-dot"></span>
+              </div>
+              <div class="csm2-map">
+                <svg viewBox="0 0 600 190" preserveAspectRatio="none">
+                  <path d="M30,150 C100,95 170,130 250,85 S 420,45 570,65" fill="none" stroke="var(--a)" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>
+                  <polygon points="300,45 375,72 358,128 282,118 262,78" fill="rgba(15,94,122,.10)" stroke="rgba(15,94,122,.4)" stroke-width="1.2"/>
+                  <circle cx="30" cy="150" r="5" fill="#fff" stroke="var(--a)" stroke-width="2"/>
+                  <circle cx="250" cy="85" r="5" fill="var(--a)"/>
+                  <circle cx="570" cy="65" r="5" fill="#fff" stroke="var(--a)" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="csm2-panel">
+                <div class="csm2-stat">
+                  <span class="csm2-dot vn"></span>
+                  <div class="csm2-lines"><span class="csm2-line csm2-line--1"></span><span class="csm2-line csm2-line--2"></span></div>
+                </div>
+                <div class="csm2-stat">
+                  <span class="csm2-dot vn d2"></span>
+                  <div class="csm2-lines"><span class="csm2-line csm2-line--1" style="width:60%"></span><span class="csm2-line csm2-line--2" style="width:38%"></span></div>
+                </div>
+                <div class="csm2-chart">
+                  <span style="height:42%"></span>
+                  <span style="height:70%"></span>
+                  <span style="height:55%"></span>
+                  <span style="height:92%"></span>
+                  <span style="height:62%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cap-card-lower">
             <div class="cap-card-top">
               <div class="cap-icon">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -1843,37 +1923,6 @@
                 <li>Integration with existing systems</li>
                 <li>Built around your operational decisions</li>
               </ul>
-            </div>
-          </div>
-
-          <!-- Abstract console mockup — illustrative only, no real data -->
-          <div class="cap-card-media cap-card-media--software" aria-hidden="true">
-            <div class="csm-window">
-              <div class="csm-bar"><i></i><i></i><i></i></div>
-              <div class="csm-body">
-                <div class="csm-row">
-                  <span class="csm-dot vn"></span>
-                  <div class="csm-lines">
-                    <span class="csm-line csm-line--1"></span>
-                    <span class="csm-line csm-line--2"></span>
-                  </div>
-                </div>
-                <div class="csm-row">
-                  <span class="csm-dot vn d2"></span>
-                  <div class="csm-lines">
-                    <span class="csm-line csm-line--1" style="width:65%"></span>
-                    <span class="csm-line csm-line--2" style="width:40%"></span>
-                  </div>
-                </div>
-                <div class="csm-chart">
-                  <span class="csm-chart-bar" style="height:40%"></span>
-                  <span class="csm-chart-bar" style="height:68%"></span>
-                  <span class="csm-chart-bar" style="height:52%"></span>
-                  <span class="csm-chart-bar" style="height:94%"></span>
-                  <span class="csm-chart-bar" style="height:60%"></span>
-                  <span class="csm-chart-bar" style="height:78%"></span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -2025,7 +2074,7 @@
         <div class="why-header fi">
           <span class="eyebrow">Why Waypoint</span>
           <h2>Why Teams Work<br>With Waypoint</h2>
-          <p>We operate as a structured delivery partner, not a freelance marketplace or a black-box automation tool. Every engagement is built on trained teams, documented standards, and accountable QA.</p>
+          <p>We operate as a structured delivery partner, not a freelance marketplace or a black-box automation tool. As a DaaS + SaaS company, every engagement pairs trained teams, documented standards, and accountable QA with the software and digitalization work it takes to turn legacy data into something usable.</p>
         </div>
 
         <div class="why-features fi d2">
@@ -2037,8 +2086,8 @@
               <circle cx="16" cy="7" r="2.5"  stroke="currentColor" stroke-width="1.2" opacity=".5"/>
               <path d="M18 18a5 5 0 0 0-4-4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
             </svg>
-            <h4>Stable Trained Teams</h4>
-            <p>Dedicated annotators trained to your domain, continuous across phases.</p>
+            <h4>Trained Domain Experts</h4>
+            <p>Dedicated teams trained to your domain, applying real expert judgment to specialized geospatial interpretation, not generic labeling.</p>
           </div>
 
           <div class="why-feat">
@@ -2046,125 +2095,37 @@
               <path d="M11 2L20 5.5V11c0 4.5-3.2 7.5-9 9-5.8-1.5-9-4.5-9-9V5.5Z" stroke="currentColor" stroke-width="1.4"/>
               <polyline points="7,11 9.5,13.5 15,8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <h4>Multi-Stage QA</h4>
-            <p>Quality control embedded at annotation, batch, and delivery stages.</p>
+            <h4>Documented QA, Reliably Delivered</h4>
+            <p>Quality control embedded at every stage, with documented SOPs and acceptance criteria, delivered consistently at production scale.</p>
           </div>
 
           <div class="why-feat">
             <svg class="why-feat-icon" width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="11" cy="11" r="3" stroke="currentColor" stroke-width="1.3"/>
-              <line x1="16" y1="6" x2="14" y2="8.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <rect x="2" y="3" width="8" height="16" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="12" y="3" width="8" height="16" rx="1.5" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+              <line x1="4.5" y1="7" x2="7.5" y2="7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="4.5" y1="10" x2="7.5" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="16" cy="11" r="2.2" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
             </svg>
-            <h4>Human Validation</h4>
-            <p>Real expert judgment applied to complex spatial interpretation problems.</p>
+            <h4>DaaS + SaaS Delivery</h4>
+            <p>Data and the software to use it, delivered and maintained together, not handed off as a one-time export.</p>
           </div>
 
           <div class="why-feat">
             <svg class="why-feat-icon" width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <rect x="3" y="3" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/>
-              <line x1="7"  y1="8"  x2="15" y2="8"  stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-              <line x1="7"  y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-              <line x1="7"  y1="14" x2="11" y2="14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M4 3h8l4 4v12H4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" opacity=".5"/>
+              <line x1="7" y1="9" x2="13" y2="9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".5"/>
+              <line x1="7" y1="12" x2="13" y2="12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".5"/>
+              <path d="M13 13l4 4m0 0v-3m0 3h-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <h4>Transparent Workflows</h4>
-            <p>Documented SOPs, decision logic, and acceptance criteria, in writing.</p>
-          </div>
-
-          <div class="why-feat">
-            <svg class="why-feat-icon" width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <path d="M4 11l4 4 10-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h4>Reliable Delivery</h4>
-            <p>Consistent, traceable outputs designed to hold up at production scale.</p>
-          </div>
-
-          <div class="why-feat">
-            <svg class="why-feat-icon" width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <rect x="2" y="2" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.4"/>
-              <line x1="2" y1="8"  x2="20" y2="8"  stroke="currentColor" stroke-width=".8" opacity=".4"/>
-              <line x1="2" y1="14" x2="20" y2="14" stroke="currentColor" stroke-width=".8" opacity=".4"/>
-              <line x1="8" y1="2"  x2="8"  y2="20" stroke="currentColor" stroke-width=".8" opacity=".4"/>
-              <line x1="14" y1="2" x2="14" y2="20" stroke="currentColor" stroke-width=".8" opacity=".4"/>
-              <circle cx="14" cy="8" r="2" fill="currentColor" stroke="none"/>
-            </svg>
-            <h4>Domain Expertise</h4>
-            <p>Specialized in geospatial interpretation, not a generic labeling service.</p>
+            <h4>Digitalization (DX)</h4>
+            <p>Beyond reading data that already exists: converting legacy, analog, and fragmented records into structured digital datasets.</p>
           </div>
 
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ═══════════════════════════════════════════════════════
-       SECTION 4 — PROCESS
-  ═══════════════════════════════════════════════════════ -->
-  <section id="process" class="sect dark-sect">
-    <div class="wrap">
-      <div class="process-header fi">
-        <span class="eyebrow eyebrow--light">How It Works</span>
-        <h2>A Structured Operational Workflow</h2>
-      </div>
-
-      <div class="process-steps">
-
-        <div class="proc-step fi d1">
-          <div class="proc-num-wrap">
-            <span class="proc-num">01</span>
-          </div>
-          <h3>Problem Understanding</h3>
-          <p>We map your operational goals to a clear data and intelligence specification before any work begins.</p>
-          <div class="proc-tags">
-            <span class="proc-tag">Operational goal mapping</span>
-            <span class="proc-tag">Requirement definition</span>
-            <span class="proc-tag">Data source assessment</span>
-          </div>
-        </div>
-
-        <div class="proc-step fi d2">
-          <div class="proc-num-wrap">
-            <span class="proc-num">02</span>
-          </div>
-          <h3>Workflow Design</h3>
-          <p>We build the annotation guidelines, QA systems, and validation logic specific to your use case.</p>
-          <div class="proc-tags">
-            <span class="proc-tag">SOP documentation</span>
-            <span class="proc-tag">QA framework design</span>
-            <span class="proc-tag">Validation logic</span>
-          </div>
-        </div>
-
-        <div class="proc-step fi d3">
-          <div class="proc-num-wrap">
-            <span class="proc-num">03</span>
-          </div>
-          <h3>Pilot Execution</h3>
-          <p>A scoped pilot validates the workflow against your quality standards before full-scale deployment.</p>
-          <div class="proc-tags">
-            <span class="proc-tag">Small-scale validation</span>
-            <span class="proc-tag">Feedback refinement</span>
-            <span class="proc-tag">Quality benchmarking</span>
-          </div>
-        </div>
-
-        <div class="proc-step fi d4">
-          <div class="proc-num-wrap">
-            <span class="proc-num">04</span>
-          </div>
-          <h3>Scaled Operations</h3>
-          <p>Reliable, continuous delivery at scale, with embedded QA and iterative workflow improvement.</p>
-          <div class="proc-tags">
-            <span class="proc-tag">Reliable delivery cadence</span>
-            <span class="proc-tag">Continuous QA</span>
-            <span class="proc-tag">Iterative improvement</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ═══════════════════════════════════════════════════════
        SECTION 5 — INDUSTRIES
   ═══════════════════════════════════════════════════════ -->
@@ -2271,8 +2232,7 @@
 
       <div class="contact-meta fi">
         <span class="eyebrow">Get in Touch</span>
-        <h2>Let's talk about<br>your data.</h2>
-        <p>Whether you're scoping a pilot or looking for a long-term geospatial intelligence partner, we're happy to start with a conversation.</p>
+        <h2>Let's talk about<br>your needs.</h2>
         <div class="contact-detail">
           <a href="mailto:hello@waypoint-geoint.com">hello@waypoint-geoint.com</a>
           <a href="https://www.linkedin.com/company/waypoint-geospatial-intelligence/?viewAsMember=true"
@@ -2335,7 +2295,6 @@
           <li><a href="#what">Capabilities</a></li>
           <li><a href="#why">Why Waypoint</a></li>
           <li><a href="#principle">Our Principle</a></li>
-          <li><a href="#process">Process</a></li>
           <li><a href="#industries">Industries</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
