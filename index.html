@@ -497,15 +497,8 @@
       flex: 1;
       min-width: 0;
     }
-    .cap-card-lower .cap-card-body-text { max-width: 300px; flex-shrink: 0; }
+    .cap-card-lower .cap-card-body-text { max-width: 640px; }
     .cap-card-lower .cap-card-body-text p { margin-bottom: 0; }
-    .cap-card-lower .cap-list {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 10px 28px;
-      flex: 1;
-      min-width: 260px;
-    }
 
     /* ─── Bridge: connects the real 01 and 02 cards into 03 ─── */
     .cap-bridge {
@@ -1258,8 +1251,7 @@
       .cap-card-lower { flex-direction: column; align-items: stretch; gap: 0; }
       .cap-card-lower .cap-card-top { flex-direction: row; justify-content: space-between; }
       .cap-card-lower .cap-card-body { padding: 0 28px 28px; flex-direction: column; align-items: stretch; }
-      .cap-card-lower .cap-card-body-text { max-width: none; flex-shrink: 1; width: 100%; }
-      .cap-card-lower .cap-list { width: 100%; }
+      .cap-card-lower .cap-card-body-text { max-width: none; width: 100%; }
       /* the bridge anchors to two side-by-side cards; meaningless once they stack */
       .cap-bridge { display: none; }
       .cap-card-media--console { padding: 26px 20px 28px; }
@@ -1945,12 +1937,6 @@
                 <h3>Custom Software Development</h3>
                 <p>Cross-industry geospatial software that turns validated data into automated workflows and operational decisions.</p>
               </div>
-              <ul class="cap-list">
-                <li>Custom dashboards &amp; tooling</li>
-                <li>Workflow automation</li>
-                <li>Integration with existing systems</li>
-                <li>Built around your operational decisions</li>
-              </ul>
             </div>
           </div>
         </div>
